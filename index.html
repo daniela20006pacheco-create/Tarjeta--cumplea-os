@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;margin:0}
+body{
+  min-height:100vh;display:flex;justify-content:center;align-items:center;
+  padding:20px;background:#171717;font-family:Georgia,"Times New Roman",serif;
+  overflow:hidden;
+}
+.scene{width:min(92vw,920px);height:min(82vh,600px);perspective:1800px}
+.card{
+  position:relative;width:100%;height:100%;min-height:0;
+  transform-style:preserve-3d;cursor:pointer;
+}
+.cover,.letter{
+  position:absolute;inset:0;width:100%;height:100%;
+  border-radius:14px;
+}
+.cover{
+  z-index:3;background:#f5f0e7;border:1px solid #d8d0c4;
+  box-shadow:0 25px 60px rgba(0,0,0,.38);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  overflow:hidden;transition:transform 1.2s cubic-bezier(.65,.05,.36,1);
+  transform-origin:left center;backface-visibility:hidden;transform-style:preserve-3d;
+}
+.cover::before{
+  content:"";position:absolute;inset:17px;border:1px solid #ddd5c9;
+  border-radius:10px;pointer-events:none;
+}
+.card.open .cover{transform:rotateY(-165deg)}
+.letter{
+  background:#fff;color:#000;padding:45px 7%;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+}
+.letter h1{text-align:center;font-size:clamp(25px,4vw,38px);font-weight:normal;letter-spacing:1px;margin-bottom:24px}
+.letter h1::after{content:"♡";display:block;color:#d28da5;font-size:20px;margin-top:7px}
+.letter p{font-size:clamp(14px,1.8vw,18px);line-height:1.55;margin-bottom:13px}
+.signature{text-align:right;margin-top:5px;font-style:italic}
+
+/* portada */
+.math{position:absolute;color:#aaa198;opacity:.48;user-select:none;z-index:1}
+.math-one{top:40px;left:7%;font-size:20px;transform:rotate(-8deg)}
+.math-two{top:82px;left:17%;font-size:14px;transform:rotate(5deg)}
+.math-three{top:48px;right:9%;font-size:23px;transform:rotate(7deg)}
+.math-four{top:105px;right:19%;font-size:14px;transform:rotate(-5deg)}
+.math-five{bottom:80px;left:9%;font-size:19px;transform:rotate(6deg)}
+.math-six{bottom:55px;left:18%;font-size:13px}
+.math-seven{bottom:75px;right:9%;font-size:21px;transform:rotate(-7deg)}
+.math-eight{bottom:45px;right:18%;font-size:14px}
+.formula{position:absolute;top:49%;color:#b7ada2;font-size:12px;letter-spacing:3px;opacity:.35;z-index:1}
+.dot{position:absolute;width:5px;height:5px;background:#d19aaa;border-radius:50%;opacity:.65;z-index:1}
+.dot-one{top:72px;left:12%}.dot-two{top:135px;right:11%}.dot-three{bottom:120px;left:11%}.dot-four{bottom:70px;right:12%}
+.small-heart{position:absolute;color:#d28fa5;opacity:.65;z-index:1}
+.heart-one{top:140px;left:8%;font-size:14px}.heart-two{bottom:125px;right:8%;font-size:12px}
+.football{
+  position:absolute;right:8%;bottom:155px;width:38px;height:38px;border:1.5px solid #89837c;
+  border-radius:50%;opacity:.48;z-index:1;display:flex;justify-content:center;align-items:center
+}
+.football span{color:#77716b;font-size:14px}
+
+/* gatito */
+.cat{position:relative;width:190px;height:165px;margin-bottom:0;z-index:2;transform:scale(.9)}
+.cat-head{position:absolute;width:130px;height:110px;left:30px;top:38px;background:#171719;border-radius:50%;border:2px solid #303136}
+.ear-left,.ear-right{position:absolute;width:56px;height:65px;top:8px;background:#171719;z-index:-1}
+.ear-left{left:15px;transform:rotate(-23deg);clip-path:polygon(5% 100%,20% 4%,100% 83%)}
+.ear-right{right:15px;transform:rotate(23deg);clip-path:polygon(0 83%,80% 4%,95% 100%)}
+.ear-left::after,.ear-right::after{content:"";position:absolute;width:26px;height:34px;top:16px;background:#e2afbe;border-radius:50%}
+.ear-left::after{left:15px}.ear-right::after{right:15px}
+.eye{position:absolute;width:18px;height:24px;top:40px;background:#050505;border-radius:50%;border:1px solid #36373b}
+.eye::before{content:"";position:absolute;width:6px;height:7px;background:#fff;border-radius:50%;left:3px;top:3px}
+.eye::after{content:"";position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;right:3px;bottom:5px}
+.eye.left{left:29px}.eye.right{right:29px}
+.cheek{position:absolute;width:21px;height:8px;background:#d38da5;opacity:.32;border-radius:50%;top:70px}
+.cheek.left{left:6px}.cheek.right{right:6px}
+.nose{position:absolute;left:60px;top:65px;color:#d18ba2;font-size:10px}
+.mouth{position:absolute;left:55px;top:74px;color:#aaa9aa;font-family:Arial;font-size:17px}
+.whisker{position:absolute;width:40px;height:1px;background:#77777a;opacity:.5;top:74px}
+.whisker.left{left:-33px;transform:rotate(5deg)}.whisker.right{right:-33px;transform:rotate(-5deg)}
+.bow{position:absolute;top:20px;right:23px;width:28px;height:18px;z-index:5}
+.bow-left,.bow-right{position:absolute;width:15px;height:13px;background:#d39aae;border-radius:70% 30% 70% 30%}
+.bow-left{left:0;transform:rotate(-20deg)}.bow-right{right:0;transform:rotate(20deg)}
+.bow-center{position:absolute;width:8px;height:8px;background:#b87890;border-radius:50%;left:10px;top:5px}
+.cover-title{color:#262626;font-size:clamp(28px,4.5vw,43px);letter-spacing:2px;text-align:center;z-index:2}
+.cover-line{width:60px;height:1px;background:#c98da1;margin:12px 0;z-index:2}
+.cover-subtitle{color:#706a65;font-size:clamp(13px,1.6vw,16px);letter-spacing:1px;z-index:2}
+.open-text{position:absolute;bottom:22px;color:#8b857e;font-family:Arial;font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:2}
+
+/* confeti */
+.confetti{
+  position:fixed;top:-25px;z-index:50;width:9px;height:15px;
+  pointer-events:none;border-radius:2px;animation:fall linear forwards
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-30px,0) rotate(0);opacity:1}
+  25%{transform:translate3d(35px,25vh,0) rotate(120deg)}
+  50%{transform:translate3d(-30px,50vh,0) rotate(240deg)}
+  75%{transform:translate3d(40px,75vh,0) rotate(360deg)}
+  100%{transform:translate3d(-15px,110vh,0) rotate(520deg);opacity:.7}
+}
+.sparkle{position:fixed;pointer-events:none;z-index:49;animation:sparkle .9s ease-out forwards;font-size:18px}
+@keyframes sparkle{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.5) translateY(-35px)}}
+
+@media(max-width:650px){
+  body{padding:10px}
+  .scene{width:96vw;height:70vh;min-height:420px}
+  .letter{padding:25px 6%}
+  .letter h1{font-size:22px;margin-bottom:18px}
+  .letter p{font-size:13px;line-height:1.45;margin-bottom:10px}
+  .cat{transform:scale(.72)}
+  .math-one{left:4%}.math-three{right:4%}
+  .football{right:5%;bottom:125px}
+}
+</style>
+</head>
+<body>
+<div class="scene">
+<div class="card" id="birthdayCard">
+
+<div class="cover">
+<span class="math math-one">x² + y²</span>
+<span class="math math-two">a² + b² = c²</span>
+<span class="math math-three">π</span>
+<span class="math math-four">∫ x dx</span>
+<span class="math math-five">Σ n</span>
+<span class="math math-six">√144 = 12</span>
+<span class="math math-seven">∞</span>
+<span class="math math-eight">f(x) = x²</span>
+<span class="formula">1 + 1 = 2 · π · ∞</span>
+<span class="dot dot-one"></span><span class="dot dot-two"></span><span class="dot dot-three"></span><span class="dot dot-four"></span>
+<span class="small-heart heart-one">♡</span><span class="small-heart heart-two">♥</span>
+<div class="football"><span>⬟</span></div>
+
+<div class="cat">
+<div class="ear-left"></div><div class="ear-right"></div>
+<div class="cat-head">
+<div class="eye left"></div><div class="eye right"></div>
+<div class="cheek left"></div><div class="cheek right"></div>
+<div class="nose">♥</div><div class="mouth">ᴗ</div>
+<div class="whisker left"></div><div class="whisker right"></div>
+</div>
+<div class="bow"><div class="bow-left"></div><div class="bow-right"></div><div class="bow-center"></div></div>
+</div>
+
+<div class="cover-title">Feliz cumpleaños</div>
+<div class="cover-line"></div>
+<div class="cover-subtitle">Para mi chico de lentes ❤️</div>
+<div class="open-text">Toca la tarjeta para abrir</div>
+</div>
+
+<div class="letter">
+<h1>¡Feliz cumpleaños, mi amor!</h1>
+<p>Hoy celebro con gusto tu existencia, mi hermoso chico de lentes.</p>
+<p>Entre números, fútbol y pensamientos que probablemente solo tú entiendes, hay algo que siempre me llama la atención: tu inteligencia. Me gusta escucharte, observarte y detenerme en esas pequeñas facciones de tu rostro que hacen que seas tú.</p>
+<p>Feliz cumpleaños. Espero que disfrutes mucho tu día y que este nuevo año te traiga buenas jugadas, buenos resultados y, sobre todo, muchas cosas que te sigan haciendo disfrutar de la vida.</p>
+<p class="signature">¡Besos y abrazos!<br>Mi amor ♥</p>
+</div>
+
+</div></div>
+
+<script>
+const card=document.getElementById("birthdayCard");
+
+card.addEventListener("click",()=>{
+  card.classList.toggle("open");
+  createConfetti(65);
+  createSparkles();
+});
+
+function createConfetti(amount){
+  for(let i=0;i<amount;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.width=(5+Math.random()*7)+"px";
+    c.style.height=(8+Math.random()*10)+"px";
+    c.style.background=`hsl(${Math.random()*360},75%,65%)`;
+    c.style.animationDuration=(3.5+Math.random()*3.5)+"s";
+    c.style.animationDelay=(Math.random()*.8)+"s";
+    if(Math.random()>.5)c.style.borderRadius="50%";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),8000);
+  }
+}
+
+function createSparkles(){
+  for(let i=0;i<10;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.textContent="✦";
+    s.style.left=(35+Math.random()*30)+"vw";
+    s.style.top=(35+Math.random()*30)+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+}
+</script>
+</body>
+</html>
